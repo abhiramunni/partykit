@@ -246,3 +246,66 @@ footer .wrap{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;
 </head>
 <body>
 <div id="intro" role="dialog" aria-label="Welcome to PartyKit">
+  <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="logo">Party<span>Kit</span></div>
+  <h1>Throw a house party without the chaos.</h1>
+  <div class="bar"><i></i></div>
+  <button class="skip" id="introSkip" type="button">Tap to skip</button>
+</div>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#" onclick="return false" aria-label="PartyKit home">
+      <span class="mark">P</span>
+      <span><b>PartyKit</b><small>HOUSE PARTIES, SORTED</small></span>
+    </a>
+    <div class="spacer"></div>
+    <span class="chip"><span class="dot"></span><span id="chipParty">Christmas House Party</span></span>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-photo">
+    <img src="partykit-hero.webp" alt="Friends laughing around a snack table at a warm house party, fairy lights and a Christmas tree glowing" fetchpriority="high">
+    <div class="hero-copy">
+      <h1>Good hosts plan. Great hosts relax.</h1>
+      <p>Guests, food maths, budget, the day-of run sheet, games and music — everything for your party, in one calm place.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="card count-card">
+      <div class="top">
+        <div>
+          <div class="party-name" id="partyName">Christmas House Party</div>
+          <div class="when" id="partyWhen">Friday, 25 December 2026 · 7:00 PM · Home, BTM Layout</div>
+        </div>
+        <span class="pill gold" id="partyBadge">27 days to go</span>
+      </div>
+      <div class="countdown" aria-label="Countdown to the party">
+        <div class="cell"><b id="cdDays">27</b><span>Days</span></div>
+        <div class="cell"><b id="cdHours">05</b><span>Hours</span></div>
+        <div class="cell"><b id="cdMins">30</b><span>Minutes</span></div>
+        <div class="cell"><b id="cdSecs">00</b><span>Seconds</span></div>
+      </div>
+      <p class="small muted" style="margin-top:12px" id="countLine">Doors open at 7:00 PM. The countdown ticks live — the plan below is built for 6 confirmed guests.</p>
+    </div>
+    <div class="stats">
+      <div class="card stat"><div class="num" id="statGuests">6</div><div class="lbl">Confirmed guests</div><div class="sub" id="statGuestsSub">4 going · 2 maybe · 1 can't</div></div>
+      <div class="card stat"><div class="num" id="statBudget">₹2,700</div><div class="lbl">Spent so far</div><div class="sub" id="statBudgetSub">of ₹7,000 planned · ₹8,000 budget</div></div>
+      <div class="card stat"><div class="num" id="statTasks">3 / 12</div><div class="lbl">Party jobs done</div><div class="sub">25% ready — the run sheet is below</div></div>
+      <div class="card stat"><div class="num" id="statPerHead">₹450</div><div class="lbl">Spent per head</div><div class="sub" id="statPerHeadSub">₹1,167 planned per head</div></div>
+    </div>
+  </div>
+</section>
+<section id="guests">
+  <div class="wrap">
+    <div class="sec-head"><span class="kicker">Who's coming</span><h2>The guest list</h2></div>
+    <p class="sec-sub">Tap a guest's status to cycle Going → Maybe → Can't make it. The headcount below feeds the food calculator, so it never goes stale.</p>
+    <div class="headcount">
+      <div class="hc"><b id="hcTotal">6</b><span>People, incl. you</span></div>
+      <div class="hc"><b id="hcVeg">2 veg</b><span>Vegetarian</span></div>
+      <div class="hc"><b id="hcNonveg">4 non-veg</b><span>Eats everything</span></div>
+      <div class="hc"><b id="hcPlus">1 plus-one</b><span>Arjun's friend</span></div>
+    </div>
+    <div class="guest-grid" id="guestGrid"></div>
+    <form class="add-form" id="guestForm">
