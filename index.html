@@ -561,3 +561,60 @@ function defaultState(){
       {name:'Misc',planned:600,spent:250}
     ],
     tasks:[
+      {id:'t1',when:'before',time:'Any time',label:'Confirm final headcount on the group chat',why:'The food maths needs a real number, not a guess.',done:true},
+      {id:'t2',when:'before',time:'Evening',label:'Put up fairy lights and decorate the tree',why:'Lights look better tested the night before, not at 6:55 PM.',done:true},
+      {id:'t3',when:'before',time:'Evening',label:'Buy paper cups, plates and napkins',why:'Two of each per person, plus two extra. Cheap, and running out mid-party is the worst.',done:true},
+      {id:'t4',when:'before',time:'Evening',label:'Order snacks / prep the marinade',why:'Samosas and pakoras fry in minutes if the prep is done.',done:false},
+      {id:'t5',when:'before',time:'Night',label:'Make the playlist — pick tonight\u2019s vibe below',why:'A playlist chosen calmly beats one chosen while guests are already at the door.',done:false},
+      {id:'t6',when:'day',time:'10:00 AM',label:'Deep clean + move furniture for space',why:'Push the sofa back, clear the table, make room to stand and talk.',done:false},
+      {id:'t7',when:'day',time:'2:00 PM',label:'Start cooking / food order arrives',why:'Food ready by 6, not by 8. Hungry guests leave early.',done:false},
+      {id:'t8',when:'day',time:'4:00 PM',label:'Set the table and lay out the snacks',why:'Snacks out early means people settle in instead of hovering in the kitchen.',done:false},
+      {id:'t9',when:'day',time:'5:30 PM',label:'Drinks on ice, playlist on',why:'Cold drinks and music playing before the first guest is the whole welcome.',done:false},
+      {id:'t10',when:'day',time:'6:30 PM',label:'Final check, then change into party clothes',why:'Bin out, bathroom tidy, you dressed. Then you are a host, not a cleaner.',done:false},
+      {id:'t11',when:'day',time:'7:00 PM',label:'Doors open — welcome drinks ready',why:'First drink in hand within two minutes of arriving. That is the rule.',done:false},
+      {id:'t12',when:'day',time:'Next morning',label:'30-minute cleanup',why:'Bin, boxes, glasses, wipe, bin out. See the guide above for the full list.',done:false}
+    ],
+    vibe:'christmas',
+    samples:true
+  };
+}
+var state;
+function load(){
+  try{
+    var raw=localStorage.getItem(LS_KEY);
+    if(raw){var s=JSON.parse(raw);if(s&&s.party&&Array.isArray(s.guests))return s;}
+  }catch(e){}
+  return defaultState();
+}
+function save(){
+  try{localStorage.setItem(LS_KEY,JSON.stringify(state));}catch(e){}
+}
+state=load();
+window.PartyKit={get state(){return state;},load:load,save:save,showCoach:showCoach,hideCoach:hideCoach};
+/* ---------- derived numbers ---------- */
+function partyDate(){
+  var p=state.party, d=p.date.split('-');
+  var t=(p.time||'19:00').split(':');
+  return new Date(+d[0],+d[1]-1,+d[2],+t[0],+t[1]||0,0);
+}
+function headcount(){
+  var going=0,maybe=0,no=0,veg=0,nonveg=0,plus=0;
+  if(state.party.hostDiet==='veg')veg+=1;else nonveg+=1; // the host eats too
+  state.guests.forEach(function(g){
+    if(g.rsvp==='going'){going++;var n=1+(g.plus||0);plus+=(g.plus||0);if(g.diet==='veg')veg+=n;else nonveg+=n;}
+    else if(g.rsvp==='maybe')maybe++;
+    else no++;
+  });
+  return {people:1+going+plus,going:going,maybe:maybe,no:no,veg:veg,nonveg:nonveg,plus:plus};
+}
+function budgetTotals(){
+  var planned=0,spent=0;
+  state.budgetCats.forEach(function(c){planned+=c.planned;spent+=c.spent;});
+  return {planned:planned,spent:spent,left:state.party.budget-spent};
+}
+function calcNumbers(){
+  var c=state.calc,g=c.guests,h=c.hours,v=c.vegPct/100;
+  var snackKg=g*0.25;
+  var drinksL=g*(0.5*Math.min(h,2)+0.25*Math.max(h-2,0));
+  return {
+    snackKg:snackKg,vegKg:snackKg*v,nonvegKg:snackKg*(1-v),
