@@ -309,3 +309,51 @@ footer .wrap{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;
     </div>
     <div class="guest-grid" id="guestGrid"></div>
     <form class="add-form" id="guestForm">
+      <input id="guestName" type="text" placeholder="Add a guest — e.g. Kavya" maxlength="30" required>
+      <select id="guestDiet" aria-label="Diet">
+        <option value="veg">Vegetarian</option>
+        <option value="nonveg" selected>Non-veg</option>
+      </select>
+      <select id="guestRsvp" aria-label="RSVP">
+        <option value="going" selected>Going</option>
+        <option value="maybe">Maybe</option>
+        <option value="no">Can't make it</option>
+      </select>
+      <button class="btn btn-gold btn-sm" type="submit">Add guest</button>
+    </form>
+    <p class="small muted" style="margin-top:10px">Rule of thumb: count the Maybes at half. If both Maybes say yes, that's 8 people — the calculator below handles it in one tap.</p>
+  </div>
+</section>
+
+<section id="calculator" style="background:linear-gradient(180deg,transparent,rgba(217,164,65,.07) 18%,rgba(217,164,65,.07) 82%,transparent)">
+  <div class="wrap">
+    <div class="sec-head"><span class="kicker">No more, no less</span><h2>Food &amp; drink, worked out</h2></div>
+    <p class="sec-sub">Per-person maths, not guesswork. Move the sliders and the quantities, the shopping list and the rough cost all update at once.</p>
+    <div class="calc">
+      <div class="card panel">
+        <div class="slider-row">
+          <label>Guests <output id="calcGuestsOut">6 people</output></label>
+          <input type="range" id="calcGuests" min="1" max="30" step="1" value="6" aria-label="Number of guests">
+          <div class="hint">Start from the confirmed headcount above. Add 2 if the Maybes look likely.</div>
+        </div>
+        <div class="slider-row">
+          <label>Party length <output id="calcHoursOut">4 hours</output></label>
+          <input type="range" id="calcHours" min="2" max="6" step="1" value="4" aria-label="Party length in hours">
+          <div class="hint">Drinks: 500 ml per person per hour for the first 2 hours, then 250 ml an hour after that.</div>
+        </div>
+        <div class="slider-row">
+          <label>Vegetarian share <output id="calcVegOut">33% veg</output></label>
+          <input type="range" id="calcVeg" min="0" max="100" step="5" value="33" aria-label="Vegetarian share percent">
+          <div class="hint">Snacks: 250 g per person. Veg snacks and non-veg snacks are split by this share.</div>
+        </div>
+        <div class="qty-list" style="margin-top:20px">
+          <div class="qty"><div><div class="q-name">Rough cost</div><div class="q-sub">₹150 food + ₹60 drinks per person</div></div><div class="q-val" id="calcCost">₹1,260</div></div>
+        </div>
+      </div>
+      <div class="card panel">
+        <h3 style="font-size:19px">Buy this much</h3>
+        <div class="qty-list" style="margin-top:14px">
+          <div class="qty"><div><div class="q-name">Snacks, total</div><div class="q-sub" id="qtySnackSub">0.5 kg veg · 1.0 kg non-veg</div></div><div class="q-val" id="qtySnack">1.5 <small>kg</small></div></div>
+          <div class="qty"><div><div class="q-name">Soft drinks</div><div class="q-sub" id="qtySoftSub">60% of all drinks</div></div><div class="q-val" id="qtySoft">5.4 <small>L</small></div></div>
+          <div class="qty"><div><div class="q-name">Drinking water</div><div class="q-sub" id="qtyWaterSub">40% of all drinks</div></div><div class="q-val" id="qtyWater">3.6 <small>L</small></div></div>
+          <div class="qty"><div><div class="q-name">Ice</div><div class="q-sub">500 g per person</div></div><div class="q-val" id="qtyIce">3.0 <small>kg</small></div></div>
