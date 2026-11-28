@@ -873,3 +873,67 @@ function bind(){
   $('removeSamples').addEventListener('click',function(){
     if(!state.samples){toast('Samples are already gone');return;}
     state.samples=false;
+    state.guests=[];state.tasks.forEach(function(t){t.done=false;});
+    state.budgetCats.forEach(function(c){c.spent=0;});
+    save();renderAll();toast('Sample party cleared — add your own guests');
+  });
+  var eraseArm=false;
+  $('eraseAll').addEventListener('click',function(){
+    if(!eraseArm){eraseArm=true;$('eraseAll').textContent='Tap again to erase';$('eraseNote').textContent='This really deletes everything on this device. Tap again to confirm.';setTimeout(function(){eraseArm=false;$('eraseAll').textContent='Erase everything';$('eraseNote').textContent='Erase everything asks twice — there is no undo. Your party lives only in this browser.';},4000);return;}
+    try{localStorage.removeItem(LS_KEY);}catch(e){}
+    state=defaultState();state.samples=false;state.guests=[];state.tasks.forEach(function(t){t.done=false;});
+    state.budgetCats.forEach(function(c){c.spent=0;});
+    save();renderAll();toast('Everything erased — fresh start');
+  });
+}
+/* ---------- intro & coach ---------- */
+var COACH=[
+ {t:'First, the guest list',x:'Tap any guest to change their RSVP. Going guests plus their plus-ones set the headcount — and the headcount drives every food and drink number.'},
+ {t:'Then, the food maths',x:'Move the sliders for guests, hours and veg share. The quantities, the shopping list and the rough cost update together — copy the list straight to the shop.'},
+ {t:'Finally, the run sheet',x:'Twelve jobs in the order they happen, day-before first. Tick them off and the ring at the top counts your progress. Save the party details any time.'}
+];
+var coachIdx=0;
+function showCoach(i){
+  coachIdx=i;
+  $('coachStep').textContent='Step '+(i+1)+' of 3';
+  $('coachTitle').textContent=COACH[i].t;
+  $('coachText').textContent=COACH[i].x;
+  $('coachNext').textContent=i===2?'Done':'Next';
+  var dots=document.querySelectorAll('.coach-dots i');
+  dots.forEach(function(d,j){d.classList.toggle('on',j===i);});
+  $('coach').classList.add('show');
+}
+function hideCoach(){$('coach').classList.remove('show');}
+function bindCoach(){
+  $('coachNext').addEventListener('click',function(){if(coachIdx===2)hideCoach();else showCoach(coachIdx+1);});
+  $('coachSkip').addEventListener('click',hideCoach);
+  $('coach').addEventListener('click',function(e){if(e.target===$('coach'))hideCoach();});
+}
+function initIntro(){
+  var intro=$('intro');
+  var seen=false;
+  try{seen=!!localStorage.getItem(SEEN_KEY);}catch(e){}
+  if(seen)intro.classList.add('quick');
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    intro.classList.add('hide');
+    try{localStorage.setItem(SEEN_KEY,'1');}catch(e){}
+    setTimeout(function(){if(intro.parentNode)intro.parentNode.removeChild(intro);},700);
+    if(!seen)setTimeout(function(){showCoach(0);},750);
+  }
+  $('introSkip').addEventListener('click',hide);
+  intro.addEventListener('click',hide);
+  setTimeout(hide,seen?700:3800);
+}
+/* ---------- init ---------- */
+function init(){
+  renderAll();
+  bind();bindCoach();initIntro();
+  setInterval(tickCountdown,1000);
+}
+init();
+})();
+</script>
+</body>
+</html>
