@@ -357,3 +357,60 @@ footer .wrap{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;
           <div class="qty"><div><div class="q-name">Soft drinks</div><div class="q-sub" id="qtySoftSub">60% of all drinks</div></div><div class="q-val" id="qtySoft">5.4 <small>L</small></div></div>
           <div class="qty"><div><div class="q-name">Drinking water</div><div class="q-sub" id="qtyWaterSub">40% of all drinks</div></div><div class="q-val" id="qtyWater">3.6 <small>L</small></div></div>
           <div class="qty"><div><div class="q-name">Ice</div><div class="q-sub">500 g per person</div></div><div class="q-val" id="qtyIce">3.0 <small>kg</small></div></div>
+          <div class="qty"><div><div class="q-name">Cups &amp; plates</div><div class="q-sub">2 of each per person</div></div><div class="q-val" id="qtyCups">12 <small>each</small></div></div>
+        </div>
+        <h3 style="font-size:17px;margin-top:20px">Shopping list</h3>
+        <ul class="shop-list" id="shopList"></ul>
+        <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+          <button class="btn btn-gold btn-sm" id="copyShop" type="button">Copy shopping list</button>
+          <button class="btn btn-ghost btn-sm" id="useHeadcount" type="button">Use confirmed headcount (6)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="budget">
+  <div class="wrap">
+    <div class="sec-head"><span class="kicker">Keep it honest</span><h2>The party budget</h2></div>
+    <p class="sec-sub">Planned vs spent, per category. Tap a category to log what you spent — the ring and the per-head numbers follow.</p>
+    <div class="budget-top">
+      <div class="ring-wrap">
+        <div class="ring" role="img" aria-label="34 percent of budget spent">
+          <svg width="110" height="110" viewBox="0 0 110 110"><circle cx="55" cy="55" r="46" fill="none" stroke="#efe6d3" stroke-width="11"/><circle id="budgetRing" cx="55" cy="55" r="46" fill="none" stroke="#b4762a" stroke-width="11" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="191.5"/></svg>
+          <div class="ring-txt"><b id="budgetPct">34%</b><span>spent</span></div>
+        </div>
+        <div>
+          <div style="font-size:22px;font-weight:800">₹<span id="budgetSpent">2,700</span> of ₹<span id="budgetTotal">8,000</span></div>
+          <div class="muted" style="font-size:14px">Planned ₹<span id="budgetPlanned">7,000</span> · ₹<span id="budgetLeft">5,300</span> still in hand</div>
+          <div class="muted" style="font-size:14px">That's ₹<span id="budgetPerHead">450</span> a head so far, ₹<span id="budgetPerHeadPlan">1,167</span> a head if everything goes to plan.</div>
+        </div>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="editBudgetBtn" type="button">Edit total budget</button>
+    </div>
+    <div class="cat-rows" id="budgetRows"></div>
+  </div>
+</section>
+
+<section id="timeline" style="background:linear-gradient(180deg,transparent,rgba(192,91,46,.06) 18%,rgba(192,91,46,.06) 82%,transparent)">
+  <div class="wrap">
+    <div class="sec-head"><span class="kicker">The run sheet</span><h2>Party timeline</h2></div>
+    <p class="sec-sub">Twelve jobs, in the order they actually happen. Tick them off as you go — the ring at the top of the page counts them.</p>
+    <div class="timeline">
+      <div class="card day-col">
+        <h3>Day before — Thu 24 Dec</h3>
+        <div class="day-sub">5 jobs · <span id="beforeCount">3 of 5 done</span></div>
+        <div id="tasksBefore"></div>
+      </div>
+      <div class="card day-col">
+        <h3>Party day — Fri 25 Dec</h3>
+        <div class="day-sub">7 jobs · <span id="dayCount">0 of 7 done</span> · doors open 7:00 PM</div>
+        <div id="tasksDay"></div>
+      </div>
+    </div>
+    <p class="small muted" style="margin-top:14px">The golden rule: everything that can be done the day before, is done the day before. Party day is for cooking, chilling drinks and changing clothes — not for shopping.</p>
+  </div>
+</section>
+<section id="games">
+  <div class="wrap">
+    <div class="sec-head"><span class="kicker">After the snacks</span><h2>Games &amp; music</h2></div>
+    <p class="sec-sub">Six games that need nothing you don't already own, and four playlists to match the mood. Pick a vibe — the now-playing card tells you what to expect.</p>
