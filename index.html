@@ -618,3 +618,70 @@ function calcNumbers(){
   var drinksL=g*(0.5*Math.min(h,2)+0.25*Math.max(h-2,0));
   return {
     snackKg:snackKg,vegKg:snackKg*v,nonvegKg:snackKg*(1-v),
+    drinksL:drinksL,softL:drinksL*0.6,waterL:drinksL*0.4,
+    softBottles:Math.ceil(drinksL*0.6/2),waterBottles:Math.ceil(drinksL*0.4/2),
+    iceKg:g*0.5,cups:g*2,cost:g*210
+  };
+}
+function tasksDone(){
+  var done=0;state.tasks.forEach(function(t){if(t.done)done++;});
+  return {done:done,total:state.tasks.length};
+}
+/* ---------- renderers ---------- */
+function renderParty(){
+  var p=state.party;
+  $('partyName').textContent=p.name;
+  $('chipParty').textContent=p.name;
+  var d=partyDate();
+  var days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var hh=d.getHours(), mm=('0'+d.getMinutes()).slice(-2);
+  var ap=hh>=12?'PM':'AM', h12=hh%12||12;
+  $('partyWhen').textContent=days[d.getDay()]+', '+d.getDate()+' '+months[d.getMonth()]+' '+d.getFullYear()+' · '+h12+':'+mm+' '+ap+' · '+p.place;
+  $('setName').value=p.name;$('setDate').value=p.date;$('setTime').value=p.time;$('setPlace').value=p.place;$('setBudget').value=p.budget;$('setHostDiet').value=p.hostDiet||'nonveg';
+}
+function tickCountdown(){
+  var diff=partyDate()-new Date();
+  var el=$('partyBadge');
+  if(diff<=0){
+    $('cdDays').textContent='0';$('cdHours').textContent='00';$('cdMins').textContent='00';$('cdSecs').textContent='00';
+    if(el)el.textContent='Party time';
+    $('countLine').textContent='The party is on right now — enjoy it. The run sheet below still works.';
+    return;
+  }
+  var days=Math.floor(diff/86400000);
+  var rest=diff-days*86400000;
+  var h=Math.floor(rest/3600000);rest-=h*3600000;
+  var m=Math.floor(rest/60000);rest-=m*60000;
+  var s=Math.floor(rest/1000);
+  $('cdDays').textContent=days;
+  $('cdHours').textContent=('0'+h).slice(-2);
+  $('cdMins').textContent=('0'+m).slice(-2);
+  $('cdSecs').textContent=('0'+s).slice(-2);
+  if(el)el.textContent=days+(days===1?' day to go':' days to go');
+}
+function renderStats(){
+  var hc=headcount(),bt=budgetTotals(),td=tasksDone();
+  $('statGuests').textContent=hc.people;
+  $('statGuestsSub').textContent=hc.going+' going · '+hc.maybe+' maybe · '+hc.no+' can\u2019t';
+  $('statBudget').textContent=inr(bt.spent);
+  $('statBudgetSub').textContent='of '+inr(bt.planned)+' planned · '+inr(state.party.budget)+' budget';
+  $('statTasks').textContent=td.done+' / '+td.total;
+  $('statPerHead').textContent=inr(bt.spent/hc.people);
+  $('statPerHeadSub').textContent=inr(bt.planned/hc.people)+' planned per head';
+  $('countLine').textContent='Doors open at '+state.party.time+'. The countdown ticks live — the plan below is built for '+hc.people+' confirmed guests.';
+}
+var RSVP_NEXT={going:'maybe',maybe:'no',no:'going'};
+var RSVP_LABEL={going:'Going',maybe:'Maybe',no:'Can\u2019t make it'};
+function renderGuests(){
+  var hc=headcount();
+  $('hcTotal').textContent=hc.people;
+  $('hcVeg').textContent=hc.veg+' veg';
+  $('hcNonveg').textContent=hc.nonveg+' non-veg';
+  $('hcPlus').textContent=hc.plus+(hc.plus===1?' plus-one':' plus-ones');
+  var html='';
+  state.guests.forEach(function(g){
+    var init=g.name.trim().charAt(0).toUpperCase();
+    html+='<div class="card guest"><div class="row1"><div style="display:flex;gap:12px;align-items:center"><div class="avatar'+(g.diet==='veg'?' veg':'')+'">'+esc(init)+'</div><div><h3>'+esc(g.name)+'</h3><div class="diet">'+(g.diet==='veg'?'Vegetarian':'Non-veg')+(g.plus?' · +'+g.plus+' guest':'')+'</div></div></div>'
+      +'<span class="pill '+g.rsvp+'">'+RSVP_LABEL[g.rsvp]+'</span></div>'
+      +(g.note?'<div class="note">'+esc(g.note)+'</div>':'')
