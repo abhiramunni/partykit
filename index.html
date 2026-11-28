@@ -807,3 +807,69 @@ function bind(){
     if(!t)return;
     if(t.hasAttribute('data-rsvp')){
       var g=state.guests.filter(function(x){return x.id===t.getAttribute('data-rsvp');})[0];
+      if(g){g.rsvp=RSVP_NEXT[g.rsvp];save();renderGuests();renderStats();renderCalc();renderBudget();toast(g.name+' is now '+RSVP_LABEL[g.rsvp]);}
+    }else if(t.hasAttribute('data-plus')){
+      var g2=state.guests.filter(function(x){return x.id===t.getAttribute('data-plus');})[0];
+      if(g2){g2.plus=g2.plus?0:1;save();renderGuests();renderStats();renderCalc();toast(g2.plus?g2.name+' is bringing a plus-one':'Plus-one removed for '+g2.name);}
+    }else if(t.hasAttribute('data-del')){
+      var id=t.getAttribute('data-del');
+      state.guests=state.guests.filter(function(x){return x.id!==id;});
+      save();renderGuests();renderStats();renderCalc();toast('Guest removed');
+    }else if(t.hasAttribute('data-task')){
+      var tk=state.tasks.filter(function(x){return x.id===t.getAttribute('data-task');})[0];
+      if(tk){tk.done=!tk.done;save();renderTasks();renderStats();}
+    }else if(t.hasAttribute('data-log')){
+      var cat=state.budgetCats[+t.getAttribute('data-log')];
+      if(cat){cat.spent+=500;save();renderBudget();renderStats();toast('Logged ₹500 on '+cat.name);}
+    }else if(t.hasAttribute('data-vibe')){
+      state.vibe=t.getAttribute('data-vibe');save();renderGames();toast('Tonight\u2019s vibe set');
+    }
+  });
+  $('guestForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=$('guestName').value.trim();
+    if(!name)return;
+    state.guests.push({id:'g'+Date.now(),name:name,rsvp:$('guestRsvp').value,diet:$('guestDiet').value,plus:0,note:''});
+    $('guestName').value='';
+    save();renderGuests();renderStats();renderCalc();toast(name+' added to the guest list');
+  });
+  function calcInput(){
+    state.calc.guests=+$('calcGuests').value;
+    state.calc.hours=+$('calcHours').value;
+    state.calc.vegPct=+$('calcVeg').value;
+    save();renderCalc();
+  }
+  $('calcGuests').addEventListener('input',calcInput);
+  $('calcHours').addEventListener('input',calcInput);
+  $('calcVeg').addEventListener('input',calcInput);
+  $('copyShop').addEventListener('click',function(){
+    var n=calcNumbers();
+    var txt='Party shopping list ('+state.calc.guests+' people, '+state.calc.hours+' hours):\n'
+      +'Samosas & pakoras — '+fmtNum(n.snackKg)+' kg ('+fmtNum(n.vegKg)+' kg veg, '+fmtNum(n.nonvegKg)+' kg non-veg)\n'
+      +'Soft drinks — '+fmtNum(n.softL)+' L ('+n.softBottles+' x 2 L bottles)\n'
+      +'Drinking water — '+fmtNum(n.waterL)+' L ('+n.waterBottles+' x 2 L bottles)\n'
+      +'Ice — '+fmtNum(n.iceKg)+' kg\n'
+      +'Paper cups — '+n.cups+'\nPaper plates — '+n.cups+'\nNapkins — '+n.cups;
+    copyText(txt,'Shopping list copied');
+  });
+  $('useHeadcount').addEventListener('click',function(){
+    state.calc.guests=headcount().people;
+    save();renderCalc();toast('Calculator set to '+state.calc.guests+' confirmed guests');
+  });
+  $('editBudgetBtn').addEventListener('click',function(){
+    safeScroll($('setBudget'));$('setBudget').focus();
+  });
+  $('savePartyBtn').addEventListener('click',function(){
+    var b=parseInt($('setBudget').value,10);
+    state.party.name=$('setName').value.trim()||'House Party';
+    state.party.date=$('setDate').value||'2026-12-25';
+    state.party.time=$('setTime').value||'19:00';
+    state.party.place=$('setPlace').value.trim()||'Home';
+    state.party.hostDiet=$('setHostDiet').value||'nonveg';
+    if(!isNaN(b)&&b>=0)state.party.budget=b;
+    save();renderAll();toast('Party details saved');
+  });
+  $('copySummary').addEventListener('click',function(){copyText(buildSummary(),'Party summary copied');});
+  $('removeSamples').addEventListener('click',function(){
+    if(!state.samples){toast('Samples are already gone');return;}
+    state.samples=false;
