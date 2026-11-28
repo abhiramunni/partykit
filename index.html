@@ -523,3 +523,41 @@ var GAMES=[
  {name:'Christmas Quiz',meta:'2+ players · 20 min',desc:'Ten quick questions about Christmas films, songs and food. Loser refills everyone\u2019s glasses.',how:'How: one quizmaster reads, everyone writes answers on their phone notes. 1 point each, no Googling.'},
  {name:'Uno / Cards',meta:'2–10 players · 30 min',desc:'The safe bet. One deck, zero setup, and it somehow always ends in a rematch.',how:'How: keep a deck on the snack table. Winner stays, loser deals the next round.'},
  {name:'Antakshari',meta:'4+ players · 30 min',desc:'Two teams, one song ends, the next must start with its last letter. Chaos by round three.',how:'How: split into two teams. 10 seconds to start a song or the other team steals the point.'},
+ {name:'Secret Santa',meta:'5+ players · all evening',desc:'Everyone draws a name on arrival and finds one small gift under ₹300 before the night ends.',how:'How: names in a bowl at the door. Gift can be a snack, a silly card, anything — thought counts.'},
+ {name:'Two Truths & a Lie',meta:'3+ players · 15 min',desc:'Each person says two true things and one lie. The table guesses the lie. Best ice-breaker there is.',how:'How: go around the circle. Wrong guessers take a sip; right guessers get bragging rights.'}
+];
+var VIBES=[
+ {id:'christmas',name:'Christmas Classics',songs:24,desc:'24 songs · warm, familiar, sing-along friendly — perfect while people arrive and find their drink.',tag:'Starts 6:30 PM'},
+ {id:'bollywood',name:'Bollywood Dance',songs:31,desc:'31 songs · high energy, everyone knows the words, the living room becomes a dance floor by 9 PM.',tag:'Peak 9:00 PM'},
+ {id:'acoustic',name:'Chill Acoustic',songs:18,desc:'18 songs · soft guitars and easy voices for the long conversations after dinner.',tag:'After dinner'},
+ {id:'lofi',name:'Lo-fi Evening',songs:22,desc:'22 songs · mellow beats that sit under the talking instead of over it. Good for winding down.',tag:'Wind-down 10:30 PM'}
+];
+var GUIDES=[
+ {n:'01',t:'How much food per person',p:'Plan 250 g of snacks per person for a 4-hour party, plus one plate of main food if dinner is served. It is the number caterers start from — and it beats buying “a bit extra” twice over.'},
+ {n:'02',t:'Drinks without waste',p:'People drink about 500 ml an hour for the first two hours, then slow to 250 ml. Buy 60% soft drinks and 40% water, and chill everything the night before — warm drinks are the real waste.'},
+ {n:'03',t:'The veg / non-veg split',p:'Split snacks by your guest list, not by habit. If a third of the room is vegetarian, a third of the snacks should be veg — and keep them on a separate plate, with their own serving spoon.'},
+ {n:'04',t:'Last-minute guests',p:'Always plan for two extra people. Two extra plates, two extra cups, one extra litre of drinks. If nobody extra comes, you have leftovers — which is a much better problem.'},
+ {n:'05',t:'Neighbours and noise',p:'Tell the neighbours the day before, keep the music inside after 10 PM, and aim to wind down by 11. A heads-up turns a complaint into a wave hello.'},
+ {n:'06',t:'The 30-minute cleanup',p:'Do it the same night, not “tomorrow morning”. Bin the paper plates, box the leftovers, stack glasses by the sink, wipe the table, take the bin out. Thirty minutes now beats two hours of dried chutney later.'}
+];
+function defaultState(){
+  return {
+    party:{name:'Christmas House Party',date:'2026-12-25',time:'19:00',place:'Home, BTM Layout',budget:8000,hostDiet:'nonveg'},
+    guests:[
+      {id:'g1',name:'Arjun',rsvp:'going',diet:'nonveg',plus:1,note:'Brings the Bluetooth speaker'},
+      {id:'g2',name:'Nikhil',rsvp:'going',diet:'veg',plus:0,note:''},
+      {id:'g3',name:'Sneha',rsvp:'going',diet:'veg',plus:0,note:'Bringing plum cake'},
+      {id:'g4',name:'Adil',rsvp:'going',diet:'nonveg',plus:0,note:''},
+      {id:'g5',name:'Rohan',rsvp:'maybe',diet:'nonveg',plus:0,note:'Might come after work'},
+      {id:'g6',name:'Meera',rsvp:'maybe',diet:'veg',plus:0,note:''},
+      {id:'g7',name:'Rahul',rsvp:'no',diet:'nonveg',plus:0,note:'Out of town'}
+    ],
+    calc:{guests:6,hours:4,vegPct:33},
+    budgetCats:[
+      {name:'Food',planned:3200,spent:1800},
+      {name:'Drinks',planned:1500,spent:0},
+      {name:'Decor',planned:1200,spent:650},
+      {name:'Music',planned:500,spent:0},
+      {name:'Misc',planned:600,spent:250}
+    ],
+    tasks:[
