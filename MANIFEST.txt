@@ -1,0 +1,7 @@
+PartyKit — publish manifest
+Repo: abhiramunni/partykit
+Files: README.md, partykit-hero.webp, partykit-flatlay.webp,
+  index.html (assembled from pubchunks p01..p17, in order),
+  qa-test.js, .nojekyll, LICENSE, MANIFEST.txt
+index-publish.html: 61046 bytes (verify after assembly: same byte count,
+  starts with <!DOCTYPE html>, ends with </html>)
