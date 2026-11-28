@@ -414,3 +414,61 @@ footer .wrap{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;
   <div class="wrap">
     <div class="sec-head"><span class="kicker">After the snacks</span><h2>Games &amp; music</h2></div>
     <p class="sec-sub">Six games that need nothing you don't already own, and four playlists to match the mood. Pick a vibe — the now-playing card tells you what to expect.</p>
+    <div class="game-grid" id="gameGrid"></div>
+    <h3 style="font-size:20px;margin-top:28px">Tonight's sound</h3>
+    <div class="vibes" id="vibeRow"></div>
+    <div class="card now-playing">
+      <div class="disc" aria-hidden="true"></div>
+      <div style="flex:1;min-width:220px">
+        <b id="nowVibeName">Christmas Classics</b>
+        <div class="muted" style="font-size:14px" id="nowVibeDesc">24 songs · warm, familiar, sing-along friendly — perfect while people arrive and find their drink.</div>
+      </div>
+      <span class="pill gold" id="nowVibeTag">Starts 6:30 PM</span>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:8px">
+  <div class="wrap">
+    <div class="band">
+      <img src="partykit-flatlay.webp" alt="Party table from above: samosas, chips, lemonade and cola with fairy lights and a party list notebook" loading="lazy">
+      <div class="band-txt">
+        <h3>The 30-minute cleanup</h3>
+        <p>Bin the paper plates, pack leftovers into boxes, stack the glasses by the sink, wipe the table, take the bin out. Done before midnight — future-you says thanks.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="guides" style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-head"><span class="kicker">Host school</span><h2>Six things good hosts know</h2></div>
+    <p class="sec-sub">Plain words, no party-planning jargon. Each one saves either money, food or an awkward moment.</p>
+    <div class="guide-grid" id="guideGrid"></div>
+  </div>
+</section>
+<section id="settings">
+  <div class="wrap">
+    <div class="sec-head"><span class="kicker">Make it yours</span><h2>Party settings</h2></div>
+    <p class="sec-sub">Change the party, copy the whole plan to share on the group chat, or start fresh. Everything is saved on this device only.</p>
+    <div class="settings">
+      <div class="card set-panel">
+        <h3>Your party</h3>
+        <div class="field"><label for="setName">Party name</label><input id="setName" type="text" value="Christmas House Party" maxlength="40"></div>
+        <div class="field-row">
+          <div class="field"><label for="setDate">Date</label><input id="setDate" type="date" value="2026-12-25"></div>
+          <div class="field"><label for="setTime">Doors open</label><input id="setTime" type="time" value="19:00"></div>
+        </div>
+        <div class="field"><label for="setPlace">Place</label><input id="setPlace" type="text" value="Home, BTM Layout" maxlength="40"></div>
+        <div class="field"><label for="setHostDiet">Your diet (the host counts in the headcount)</label><select id="setHostDiet"><option value="veg">Vegetarian</option><option value="nonveg" selected>Non-veg</option></select></div>
+        <div class="field"><label for="setBudget">Total budget (₹)</label><input id="setBudget" type="number" value="8000" min="0" max="1000000" step="500"></div>
+        <button class="btn btn-gold" id="savePartyBtn" type="button">Save party details</button>
+      </div>
+      <div class="card set-panel">
+        <h3>Share &amp; reset</h3>
+        <p class="small muted" style="margin-bottom:14px">Copy a plain-text summary — headcount, food maths, budget and the run sheet — ready to paste into WhatsApp.</p>
+        <div class="danger-zone">
+          <button class="btn btn-gold btn-sm" id="copySummary" type="button">Copy party summary</button>
+          <button class="btn btn-ghost btn-sm" id="removeSamples" type="button">Remove sample party</button>
+          <button class="btn btn-terra btn-sm" id="eraseAll" type="button">Erase everything</button>
+        </div>
