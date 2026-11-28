@@ -472,3 +472,54 @@ footer .wrap{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;
           <button class="btn btn-ghost btn-sm" id="removeSamples" type="button">Remove sample party</button>
           <button class="btn btn-terra btn-sm" id="eraseAll" type="button">Erase everything</button>
         </div>
+        <p class="small muted" style="margin-top:14px" id="eraseNote">Erase everything asks twice — there is no undo. Your party lives only in this browser.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>PartyKit — made for hosts, not event managers.</span>
+    <span>All data stays on your device. Quantities are planning guides, not catering quotes.</span>
+  </div>
+</footer>
+
+<div id="coach" role="dialog" aria-label="Quick tour">
+  <div class="coach-card">
+    <div class="step" id="coachStep">Step 1 of 3</div>
+    <h3 id="coachTitle">First, the guest list</h3>
+    <p id="coachText">Tap any guest to change their RSVP. Going guests plus their plus-ones set the headcount — and the headcount drives every food and drink number.</p>
+    <div class="coach-dots"><i class="on"></i><i></i><i></i></div>
+    <div class="coach-btns">
+      <button class="btn btn-ghost btn-sm" id="coachSkip" type="button">Skip tour</button>
+      <button class="btn btn-gold btn-sm" id="coachNext" type="button">Next</button>
+    </div>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+<noscript><p style="text-align:center;padding:20px">PartyKit needs JavaScript for the countdown, calculator and checklists. The party is on Friday, 25 December 2026, 7:00 PM.</p></noscript>
+
+<script>
+(function(){
+'use strict';
+var LS_KEY='partykit-v1', SEEN_KEY='partykit-seen';
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function inr(n){return '₹'+Math.round(n).toLocaleString('en-IN');}
+function fmtNum(n,d){return Number(n).toFixed(d==null?1:d);}
+function safeScroll(el){try{if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'nearest'});}catch(e){}}
+function toast(msg){var t=$('toast');if(!t)return;t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2600);}
+function copyText(txt,msg){
+  function done(){toast(msg||'Copied');}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fallback();});}
+  else fallback();
+  function fallback(){try{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);done();}catch(e){toast('Copy did not work — select the text manually');}}
+}
+
+var GAMES=[
+ {name:'Dumb Charades',meta:'4+ players · 30 min',desc:'One person acts, the team guesses. Films only — and yes, Malayalam classics count double.',how:'How: write 10 film names on chits, fold, draw one each. No talking, no pointing at things in the room.'},
+ {name:'Christmas Quiz',meta:'2+ players · 20 min',desc:'Ten quick questions about Christmas films, songs and food. Loser refills everyone\u2019s glasses.',how:'How: one quizmaster reads, everyone writes answers on their phone notes. 1 point each, no Googling.'},
+ {name:'Uno / Cards',meta:'2–10 players · 30 min',desc:'The safe bet. One deck, zero setup, and it somehow always ends in a rematch.',how:'How: keep a deck on the snack table. Winner stays, loser deals the next round.'},
+ {name:'Antakshari',meta:'4+ players · 30 min',desc:'Two teams, one song ends, the next must start with its last letter. Chaos by round three.',how:'How: split into two teams. 10 seconds to start a song or the other team steals the point.'},
