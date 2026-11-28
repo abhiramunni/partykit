@@ -740,3 +740,70 @@ function renderBudget(){
     html+='<div class="card cat-row"><div class="cr-top"><span>'+esc(cat.name)+'</span><span class="spent">'+inr(cat.spent)+' spent · '+inr(cat.planned)+' planned</span></div>'
       +'<div class="bar"><i class="'+(over?'over':'')+'" style="width:'+cp+'%"></i></div>'
       +'<div class="cr-sub">'+cp+'% of this category used'+(over?' — over plan by '+inr(cat.spent-cat.planned):' · '+inr(cat.planned-cat.spent)+' left in this category')
+      +' · <button type="button" data-log="'+idx+'" style="color:var(--gold);font-weight:700;text-decoration:underline">Log ₹500 spent</button></div></div>';
+  });
+  $('budgetRows').innerHTML=html;
+}
+function renderTasks(){
+  function taskHtml(t){
+    return '<div class="task'+(t.done?' done':'')+'"><button class="box" type="button" data-task="'+t.id+'" aria-label="Toggle: '+esc(t.label)+'"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></button>'
+      +'<div><div class="t-time">'+esc(t.time)+'</div><div class="t-label">'+esc(t.label)+'</div><div class="t-why">'+esc(t.why)+'</div></div></div>';
+  }
+  var before='',day='';
+  state.tasks.forEach(function(t){if(t.when==='before')before+=taskHtml(t);else day+=taskHtml(t);});
+  $('tasksBefore').innerHTML=before;
+  $('tasksDay').innerHTML=day;
+  var bDone=state.tasks.filter(function(t){return t.when==='before'&&t.done;}).length;
+  var bTot=state.tasks.filter(function(t){return t.when==='before';}).length;
+  var dDone=state.tasks.filter(function(t){return t.when==='day'&&t.done;}).length;
+  var dTot=state.tasks.filter(function(t){return t.when==='day';}).length;
+  $('beforeCount').textContent=bDone+' of '+bTot+' done';
+  $('dayCount').textContent=dDone+' of '+dTot+' done';
+}
+/* ---------- games, vibes, guides ---------- */
+function renderGames(){
+  var html='';
+  GAMES.forEach(function(g){
+    html+='<div class="card game"><div class="g-top"><h3>'+esc(g.name)+'</h3></div><div class="g-meta">'+esc(g.meta)+'</div><p>'+esc(g.desc)+'</p><div class="g-how">'+esc(g.how)+'</div></div>';
+  });
+  $('gameGrid').innerHTML=html;
+  var vh='';
+  VIBES.forEach(function(v){
+    vh+='<button class="vibe'+(state.vibe===v.id?' on':'')+'" type="button" data-vibe="'+v.id+'"><b>'+esc(v.name)+'</b><span>'+v.songs+' songs</span></button>';
+  });
+  $('vibeRow').innerHTML=vh;
+  var v=VIBES.filter(function(x){return x.id===state.vibe;})[0]||VIBES[0];
+  $('nowVibeName').textContent=v.name;
+  $('nowVibeDesc').textContent=v.desc;
+  $('nowVibeTag').textContent=v.tag;
+}
+function renderGuides(){
+  var html='';
+  GUIDES.forEach(function(g){
+    html+='<div class="card guide"><div class="g-num">'+g.n+'</div><h3>'+esc(g.t)+'</h3><p>'+esc(g.p)+'</p></div>';
+  });
+  $('guideGrid').innerHTML=html;
+}
+function renderAll(){
+  renderParty();tickCountdown();renderStats();renderGuests();renderCalc();renderBudget();renderTasks();renderGames();renderGuides();
+}
+/* ---------- summary ---------- */
+function buildSummary(){
+  var hc=headcount(),bt=budgetTotals(),n=calcNumbers(),td=tasksDone();
+  var p=state.party;
+  var lines=[];
+  lines.push(p.name+' — '+p.date+' '+p.time+' · '+p.place);
+  lines.push('Guests: '+hc.people+' confirmed ('+hc.veg+' veg, '+hc.nonveg+' non-veg) · '+hc.maybe+' maybe · '+hc.no+' can\u2019t make it');
+  lines.push('Food & drink for '+state.calc.guests+' people, '+state.calc.hours+' hours: '+fmtNum(n.snackKg)+' kg snacks, '+fmtNum(n.softL)+' L soft drinks, '+fmtNum(n.waterL)+' L water, '+fmtNum(n.iceKg)+' kg ice, '+n.cups+' cups & plates · roughly '+inr(n.cost));
+  lines.push('Budget: '+inr(bt.spent)+' spent of '+inr(bt.planned)+' planned (total budget '+inr(p.budget)+')');
+  lines.push('Run sheet: '+td.done+' of '+td.total+' jobs done');
+  lines.push('Made with PartyKit');
+  return lines.join('\n');
+}
+/* ---------- events ---------- */
+function bind(){
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-rsvp],[data-plus],[data-del],[data-task],[data-log],[data-vibe]');
+    if(!t)return;
+    if(t.hasAttribute('data-rsvp')){
+      var g=state.guests.filter(function(x){return x.id===t.getAttribute('data-rsvp');})[0];
