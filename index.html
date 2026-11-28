@@ -685,3 +685,58 @@ function renderGuests(){
     html+='<div class="card guest"><div class="row1"><div style="display:flex;gap:12px;align-items:center"><div class="avatar'+(g.diet==='veg'?' veg':'')+'">'+esc(init)+'</div><div><h3>'+esc(g.name)+'</h3><div class="diet">'+(g.diet==='veg'?'Vegetarian':'Non-veg')+(g.plus?' · +'+g.plus+' guest':'')+'</div></div></div>'
       +'<span class="pill '+g.rsvp+'">'+RSVP_LABEL[g.rsvp]+'</span></div>'
       +(g.note?'<div class="note">'+esc(g.note)+'</div>':'')
+      +'<div class="actions"><button class="btn btn-ghost btn-sm" type="button" data-rsvp="'+g.id+'">Change RSVP</button>'
+      +(g.plus?'<button class="btn btn-ghost btn-sm" type="button" data-plus="'+g.id+'">Remove +1</button>':'<button class="btn btn-ghost btn-sm" type="button" data-plus="'+g.id+'">Add +1</button>')
+      +'<button class="btn btn-ghost btn-sm" type="button" data-del="'+g.id+'">Remove</button></div></div>';
+  });
+  $('guestGrid').innerHTML=html;
+  $('useHeadcount').textContent='Use confirmed headcount ('+hc.people+')';
+}
+function renderCalc(){
+  var c=state.calc,n=calcNumbers();
+  $('calcGuests').value=c.guests;$('calcHours').value=c.hours;$('calcVeg').value=c.vegPct;
+  $('calcGuestsOut').textContent=c.guests+(c.guests===1?' person':' people');
+  $('calcHoursOut').textContent=c.hours+' hours';
+  $('calcVegOut').textContent=c.vegPct+'% veg';
+  $('qtySnack').innerHTML=fmtNum(n.snackKg)+' <small>kg</small>';
+  $('qtySnackSub').textContent=fmtNum(n.vegKg)+' kg veg · '+fmtNum(n.nonvegKg)+' kg non-veg';
+  $('qtySoft').innerHTML=fmtNum(n.softL)+' <small>L</small>';
+  $('qtySoftSub').textContent='60% of all drinks · '+n.softBottles+' × 2 L bottles';
+  $('qtyWater').innerHTML=fmtNum(n.waterL)+' <small>L</small>';
+  $('qtyWaterSub').textContent='40% of all drinks · '+n.waterBottles+' × 2 L bottles';
+  $('qtyIce').innerHTML=fmtNum(n.iceKg)+' <small>kg</small>';
+  $('qtyCups').innerHTML=n.cups+' <small>each</small>';
+  $('calcCost').textContent=inr(n.cost);
+  var items=[
+    ['Samosas & pakoras',fmtNum(n.snackKg)+' kg ('+fmtNum(n.vegKg)+' kg veg, '+fmtNum(n.nonvegKg)+' kg non-veg)'],
+    ['Soft drinks',fmtNum(n.softL)+' L — '+n.softBottles+' × 2 L bottles'],
+    ['Drinking water',fmtNum(n.waterL)+' L — '+n.waterBottles+' × 2 L bottles'],
+    ['Ice',fmtNum(n.iceKg)+' kg'],
+    ['Paper cups',n.cups+''],
+    ['Paper plates',n.cups+''],
+    ['Napkins',n.cups+'']
+  ];
+  var li='';
+  items.forEach(function(it){li+='<li><span>'+esc(it[0])+'</span><b>'+esc(it[1])+'</b></li>';});
+  $('shopList').innerHTML=li;
+}
+function renderBudget(){
+  var bt=budgetTotals(),hc=headcount();
+  var pct=state.party.budget>0?Math.round(bt.spent/state.party.budget*100):0;
+  $('budgetPct').textContent=pct+'%';
+  $('budgetSpent').textContent=bt.spent.toLocaleString('en-IN');
+  $('budgetTotal').textContent=state.party.budget.toLocaleString('en-IN');
+  $('budgetPlanned').textContent=bt.planned.toLocaleString('en-IN');
+  $('budgetLeft').textContent=Math.max(0,bt.left).toLocaleString('en-IN');
+  $('budgetPerHead').textContent=Math.round(bt.spent/hc.people).toLocaleString('en-IN');
+  $('budgetPerHeadPlan').textContent=Math.round(bt.planned/hc.people).toLocaleString('en-IN');
+  var ring=$('budgetRing');
+  ring.setAttribute('stroke-dashoffset',(289*(1-Math.min(1,bt.spent/state.party.budget))).toFixed(1));
+  ring.parentElement.parentElement.setAttribute('aria-label',pct+' percent of budget spent');
+  var html='';
+  state.budgetCats.forEach(function(cat,idx){
+    var cp=cat.planned>0?Math.min(100,Math.round(cat.spent/cat.planned*100)):0;
+    var over=cat.spent>cat.planned;
+    html+='<div class="card cat-row"><div class="cr-top"><span>'+esc(cat.name)+'</span><span class="spent">'+inr(cat.spent)+' spent · '+inr(cat.planned)+' planned</span></div>'
+      +'<div class="bar"><i class="'+(over?'over':'')+'" style="width:'+cp+'%"></i></div>'
+      +'<div class="cr-sub">'+cp+'% of this category used'+(over?' — over plan by '+inr(cat.spent-cat.planned):' · '+inr(cat.planned-cat.spent)+' left in this category')
